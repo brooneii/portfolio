@@ -300,6 +300,7 @@ select.cf-in option{background:#17161A;color:#fff}
   .acard-t{font-size:14.5px}
   .gal img{max-width:94vw}
   .gal-p{left:8px}.gal-n{right:8px}
-  .nav a{padding:10px 10px 11px}
+  .nav a{padding:10px 9.5px 11px 10.5px}
+  .nav a:nth-child(2){padding-left:9.875px;padding-right:10.125px}  /* 연도별: 연·별 옆 빈 곳 차이 */
   .nav{margin-right:-11.35px}
 }
