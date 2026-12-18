@@ -113,11 +113,46 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .contact{background:var(--ink);color:#fff;position:relative;overflow:hidden}
 .contact::before{content:"";position:absolute;right:-12%;top:-60%;width:62%;height:220%;border-radius:50%;background:radial-gradient(closest-side,rgba(236,106,69,.55),rgba(236,106,69,0))}
 .contact::after{content:"";position:absolute;inset:0;background:url(img/grain.png);opacity:.06;pointer-events:none}
-.contact-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:72px;padding-bottom:72px}
+.contact-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;padding-top:88px;padding-bottom:88px}
 .contact .kick{color:#F6B48F;margin-bottom:16px}
 .contact h2{font-size:32px;line-height:38px;margin-bottom:12px}
 .contact p{color:rgba(255,255,255,.7);font-size:15.5px;line-height:26px}
 .contact-btns{display:flex;gap:10px;flex:none}
+.contact-txt{display:flex;flex-direction:column;margin-top:-6.5px}  /* CONTACT 잉크 위끝 = 양식 상자 위끝 */
+.contact-lead{margin-bottom:32px}
+.cf-steps{list-style:none;flex:1;display:flex;flex-direction:column}
+.cf-steps li{flex:1;display:flex;align-items:center;gap:22px;border-top:1px solid rgba(255,255,255,.14);padding:18.5px 0 17.5px}
+.cf-steps b{font:600 22px/1 var(--en);color:#F6B48F;width:30px;flex:none}
+.cf-steps h3{font:700 17px/24px var(--kr);margin-bottom:3px}
+.contact .cf-steps p{font-size:14px;line-height:21px;color:rgba(255,255,255,.6)}
+.contact-alt{padding-top:28px;border-top:1px solid rgba(255,255,255,.14)}
+.contact .contact-alt p{font-size:14px;line-height:20px;color:rgba(255,255,255,.55);margin-bottom:16px}
+.btn.btn-s{height:44px;padding:0 21.125px 0 22.875px;font-size:14.5px}
+.cbr{display:none}
+/* 문의 양식 */
+.cf{background:#201E24;border:1px solid #34313A;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cf-f{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cf-f>span{font:600 13px/16px var(--body);color:rgba(255,255,255,.62)}
+.cf-in{display:block;width:100%;height:49px;padding:0 16px;border-radius:12px;border:1px solid #3A3740;background:#17161A;color:#fff;font:400 16px/22px var(--body);outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.cf-in::placeholder{color:rgba(255,255,255,.34);opacity:1}
+.cf-in:focus{border-color:var(--acc)}
+select.cf-in{padding-top:0;padding-right:44px;cursor:pointer;background:#17161A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5.25 7 9.25l4-4' fill='none' stroke='%23ffffff' stroke-opacity='.6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 15.25px center/14px 14px}
+select.cf-in option{background:#17161A;color:#fff}
+.cf-ta{height:148px;padding:14px 16px;resize:vertical;min-height:100px}
+.cf-f.is-bad .cf-in,.cf-f.is-bad .cf-in:focus{border-color:#F08A6E}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.cf-agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:20px;color:rgba(255,255,255,.6);cursor:pointer}
+.cf-agree input{-webkit-appearance:none;appearance:none;width:18px;height:18px;flex:none;margin-top:1px;border:1.5px solid rgba(255,255,255,.4);border-radius:5px;background:transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.cf-agree input:checked{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.2 7.6 12.2 13.5 6' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/18px 18px;border-color:var(--acc)}
+.cf-agree input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cf-agree.is-bad input{border-color:#F08A6E}
+.cf-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:2px}
+.contact .cf-msg{font-size:13.5px;line-height:20px;color:rgba(255,255,255,.6)}
+.contact .cf-msg.is-ok{color:#9FD8A8}
+.contact .cf-msg.is-err{color:#F6B48F}
+.cf-send{flex:none;border:0;cursor:pointer}
+.cf-send:disabled{opacity:.6;cursor:default;transform:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:1.5px 25.5px 0 26.5px;border-radius:999px;background:var(--acc);color:#fff;font:700 15.5px/1 var(--kr);transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn-ghost{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
@@ -215,7 +250,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .hero-art{height:440px;max-width:560px;width:100%;margin:0 auto}
   .grid{grid-template-columns:repeat(2,1fr)}
   .about-in,.post-head{grid-template-columns:1fr;gap:44px}
-  .contact-in{flex-direction:column;align-items:flex-start}
+  .contact-in{grid-template-columns:1fr;gap:44px;padding-top:72px;padding-bottom:72px}
+  .cf-steps{flex:none;margin-bottom:0}
+  .contact-txt{margin-top:0}
+  .cf-steps li{padding:18px 0 17px}
   .agrid{grid-template-columns:repeat(3,1fr)}
   .yr{grid-template-columns:120px 1fr 32px;row-gap:16px}
   .yr-ths{grid-column:1/-1;grid-row:2}
@@ -243,6 +281,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .pn-i img{width:96px;height:72px}
   .pn-next{grid-template-columns:1fr 96px}
   .contact h2{font-size:25px;line-height:30px}
+  .contact-in{padding-top:64px;padding-bottom:64px}
+  .cbr{display:inline}
+  .cf{padding:24px 20px;border-radius:18px}
+  .cf-row{grid-template-columns:1fr}
+  .cf-foot{flex-direction:column-reverse;align-items:stretch}
+  .cf-send{width:100%}
   .ft-in{flex-direction:column;align-items:flex-start}
   .ft p{text-align:left}
   .years{padding:64px 0}
