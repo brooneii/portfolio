@@ -366,4 +366,8 @@ select.cf-in option{background:#17161A;color:#fff}
   .pin-m{font-size:12px}
 }
 .contact::before{display:none}   /* 12/21 회색 바탕과 맞춰 주황 빛 뺌 */
-@media (max-width:640px){.intro h1 span{display:inline}}
+/* 12/21 첫 줄 제목은 두 문장 — 휴대폰에서도 줄 나눔 그대로 */
+.intro h1{text-wrap:balance}
+.about-body p,.contact-lead{text-wrap:pretty}   /* 마지막 줄에 한 낱말만 남지 않게 */
+/* 12/21 두 칸일 때 왼쪽 ABOUT 위끝 = '맡는 일' 위끝, 본문 끝 줄 아래끝 = 목록 끝 선 (잉크 실측 9 · 8 px 어긋남) */
+@media (min-width:1041px){.about-top{margin-top:-9px}.about-body{margin-bottom:-8px}}
