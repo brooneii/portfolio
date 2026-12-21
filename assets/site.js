@@ -21,7 +21,14 @@
       const put = p => { const h = hs(); let k = 0; for (let i = 1; i < n; i++) if (h[i] < h[k] - 0.5) k = i; cols[k].appendChild(p); p.hidden = false; };
       const used = new Set();
       if (list.length - shown <= 8) shown = list.length;   // 몇 개 안 남으면 다 보임
-      list.slice(0, shown).forEach(p => { put(p); used.add(p); });
+      // 12/21 BI·CI 처럼 칸 크기가 모두 같으면 바둑판처럼: 왼쪽→오른쪽으로 한 줄씩, 행 위끝이 가로로 맞음
+      const r0 = list.length ? parseFloat(list[0].dataset.r) : 0;
+      const even = list.length > 1 && list.every(p => Math.abs(parseFloat(p.dataset.r) - r0) < 0.01);
+      grid.classList.toggle('even', even);
+      if (even) {
+        if (shown < list.length) shown = Math.min(list.length, Math.ceil(shown / n) * n);   // 끝 줄을 채움
+        list.slice(0, shown).forEach((p, i) => { cols[i % n].appendChild(p); p.hidden = false; used.add(p); });
+      } else list.slice(0, shown).forEach(p => { put(p); used.add(p); });
       // 칸 아래끝 맞추기: 가장 짧은 칸에, 뒤따르는 작업 중 빈 높이에 가장 잘 맞는 것을 넣음 (최대 12개)
       const gapPx = parseFloat(getComputedStyle(cols[0]).rowGap) || 0, cw = cols[0].clientWidth;
       const first = list.find(p => used.has(p));
@@ -29,7 +36,7 @@
       const est = p => cw * parseFloat(p.dataset.r) + txt;
       // 1) 칸 끝 차이 줄이기: 가장 짧은 칸에 차이를 가장 줄이는 뒤 작업을 넣거나(뒤 40개 중), 안 되면 가장 긴 칸 끝 작업을 다음 묶음으로 넘김
       const skip = new Set(), canTrim = list.length > used.size;
-      for (let it = 0, added = 0; it < 40; it++) {
+      for (let it = 0, added = 0; !even && it < 40; it++) {
         const h = hs(), mx = Math.max(...h), mn = Math.min(...h), k = h.indexOf(mn), gap = mx - mn;
         if (gap < 16) break;
         let best = null, bs = gap - 4;
@@ -45,7 +52,7 @@
       }
       // 1-2) 칸 끝 작업끼리 옮기거나 맞바꿔 차이를 더 줄임
       const ph = p => p.offsetHeight + gapPx;
-      for (let it = 0; it < 30; it++) {
+      for (let it = 0; !even && it < 30; it++) {
         const h = hs(), mx = Math.max(...h), sp = mx - Math.min(...h);
         if (sp < 8) break;
         let bestMove = null, bs = sp - 2;
@@ -68,7 +75,7 @@
       const h = hs(), mx = Math.max(...h);
       cols.forEach((c, i) => {
         const m = c.children.length - 1, ex = mx - h[i];
-        c.style.rowGap = (m > 0 && ex > 0) ? (gapPx + Math.min(ex / m, 20)) + 'px' : '';
+        c.style.rowGap = (!even && m > 0 && ex > 0) ? (gapPx + Math.min(ex / m, 20)) + 'px' : '';
       });
       // 더 보기 단추 위끝을 정수 px 에 (칸 간격이 소수라 글자가 1px 들쭉날쭉 반올림되는 것 막기)
       const mw = document.querySelector('.more-wrap');
